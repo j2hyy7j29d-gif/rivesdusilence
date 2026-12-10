@@ -47,9 +47,7 @@
   .card.wide { grid-column: 1 / -1; }
   @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .card.wide { grid-column: auto; } }
 </style>
-<script>
-(function(){try{fetch('memoire.html').then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/@font-face\s*\{[^}]*\}/gi);if(m&&m.length){var s=document.createElement('style');s.textContent=m.join('\n');document.head.appendChild(s);}});}catch(e){}})();
-</script>
+<link rel="stylesheet" href="fonts.css">
 </head>
 <body>
 <div class="container">
@@ -79,7 +77,7 @@
     <a class="card" href="parcelles_viewer.html">
       <div class="card-icon">▤</div>
       <div class="card-title">Les parcelles</div>
-      <div class="card-desc">Tableau consultable des parcelles enrichies : propriétaires, surfaces, secteurs, sources.</div>
+      <div class="card-desc">Tableau consultable des 190 parcelles : surfaces, secteurs, profils, extraits du registre foncier et sources.</div>
       <div class="card-cta">Consulter →</div>
     </a>
     <a class="card wide" href="carte_proprietes.html">
