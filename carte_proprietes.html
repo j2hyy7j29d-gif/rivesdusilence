@@ -738,6 +738,7 @@ input::placeholder{color:var(--mut);font-style:italic}
 .leaflet-popup-content-wrapper{background:var(--panel2);color:var(--ink);border-radius:2px;border:1px solid var(--line)}
 .leaflet-popup-tip{background:var(--panel2);border:1px solid var(--line)}
 .leaflet-popup-content{margin:10px 13px;font-size:13px;font-family:var(--font)}
+.fond-sombre{filter:invert(1) grayscale(1) brightness(.62) contrast(1.15)}
 body.po #bar{right:400px}
 .leaflet-top.leaflet-left{top:64px}
 @media(max-width:760px){
@@ -786,8 +787,10 @@ const FAM = {"oligarchie": {"c": "#b5642f", "l": "Oligarchie · extraction"}, "f
 
 
 const map = L.map('map',{zoomControl:true,attributionControl:true}).setView([46.27,6.18],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-  attribution:'&copy; OpenStreetMap &copy; CARTO · données SITG / ICIJ',maxZoom:19,subdomains:'abcd'
+// Fond : carte nationale grise de swisstopo (libre, sans clé), assombrie en CSS.
+// Les fonds CARTO exigent désormais une clé API (filigrane « API KEY REQUIRED »).
+L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',{
+  attribution:'&copy; <a href="https://www.swisstopo.admin.ch/" target="_blank">swisstopo</a> · données SITG / ICIJ',maxZoom:19,maxNativeZoom:18,className:'fond-sombre'
 }).addTo(map);
 
 const layer = L.layerGroup().addTo(map);
